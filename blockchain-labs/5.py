@@ -12,6 +12,6 @@ signature = pkcs1_15.new(key).sign(hash)
 print(signature)
 try:
     pkcs1_15.new(public_key).verify(hash, signature)
-    print("Signature verified!")
+    print("\nSignature verified!")
 except (ValueError, TypeError):
-    print("Verification failed!")
+    print("\nVerification failed!")

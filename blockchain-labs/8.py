@@ -53,4 +53,6 @@ print("Blockchain valid?", bc.is_valid())
 bc.chain[1].data = "Alice pays Eve 1000 BTC"
 
 print("\nAfter tampering:")
+bc.display()
+
 print("Blockchain valid?", bc.is_valid())
