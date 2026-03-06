@@ -6,7 +6,7 @@ pydantic==2.11.5
 pydantic_core==2.33.2
 
 # DID and cryptographic operations
-didkit==0.3.3
+didkit
 
 # Email validation for pydantic
 email_validator==2.2.0
@@ -59,7 +59,7 @@ charset-normalizer==3.4.2
 ckzg==2.1.1
 click==8.2.1
 cytoolz==1.0.1
-didkit==0.3.3
+didkit
 eth-account==0.13.7
 eth-hash==0.7.1
 eth-keyfile==0.8.1
