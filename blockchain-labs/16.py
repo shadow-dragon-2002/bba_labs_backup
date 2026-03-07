@@ -1,4 +1,5 @@
 import hashlib
+from datetime import datetime
 
 db = {}
 
@@ -15,7 +16,7 @@ def signup():
     db[username] = {
         "password": hash_password(password),
         "bio": bio,
-        "joined": "2025-06-06"
+        "joined": datetime.now().strftime("%Y-%m-%d")
     }
     print("Signup complete.")
 

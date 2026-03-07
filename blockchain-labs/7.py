@@ -1,9 +1,10 @@
 import hashlib
 import time
+from datetime import datetime
 
 class Block:
     def __init__(self, data, prev_hash):
-        self.timestamp = time.time()
+        self.timestamp = datetime.now().strftime("%H:%M:%S")
         self.data = data
         self.prev_hash = prev_hash
         self.hash = self.calculate_hash()
