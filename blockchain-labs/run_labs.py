@@ -51,15 +51,6 @@ class BlockchainLabsRunner:
         print("18:   Authentication via JWT Token")
         print("19:   Flask Authentication Demo")
         print("20:   Shamir Secret Sharing Demo")
-        print("24:   Solidity Contract Demo 1")
-        print("25:   Solidity Contract Demo 2")
-        print("26:   Solidity Contract Demo 3")
-        print("27:   Solidity Contract Demo 4")
-        print("28:   Fullstack Blockchain DApp")
-        print("31:   DIDKit: Generate a DID and key")
-        print("32:   DIDKit: Issue and verify a Verifiable Credential")
-        print("33:   DIDKit: Verifiable Presentation with ownership check")
-        print("34:   DIDKit: Full VC/VP flow with semantic checks")
         self.print_separator()
         print(f"Current directory: {self.current_dir}")
         print()
@@ -156,93 +147,93 @@ class BlockchainLabsRunner:
 
         return True
 
-    def run_lab24_27(self, lab_number):
-        self.print_subsection(f"RUNNING LAB24_27: {lab_number}")
-        lab_path = self.current_dir / "lab24_27"
+    # def run_lab24_27(self, lab_number):
+    #     self.print_subsection(f"RUNNING LAB24_27: {lab_number}")
+    #     lab_path = self.current_dir / "lab24_27"
         
-        if not lab_path.exists():
-            print("lab24_27 directory not found")
-            return False
+    #     if not lab_path.exists():
+    #         print("lab24_27 directory not found")
+    #         return False
 
-        # Check if build/contracts folder exists, if not run truffle commands
-        contracts_path = lab_path / "build" / "contracts"
-        if not contracts_path.exists():
-            print("Compiling and migrating contracts...")
-            print("-" * 80)
+    #     # Check if build/contracts folder exists, if not run truffle commands
+    #     contracts_path = lab_path / "build" / "contracts"
+    #     if not contracts_path.exists():
+    #         print("Compiling and migrating contracts...")
+    #         print("-" * 80)
             
-            try:
-                subprocess.run(["truffle", "compile"], cwd=lab_path, check=True)
-                print("-" * 80)
-                subprocess.run(["truffle", "migrate"], cwd=lab_path, check=True)
-                print("-" * 80)
-            except subprocess.CalledProcessError as e:
-                print(f"Error running truffle commands: {e}")
-                return False
-            except FileNotFoundError:
-                print("Truffle not found. Please install truffle first.")
-                return False
+    #         try:
+    #             subprocess.run(["truffle", "compile"], cwd=lab_path, check=True)
+    #             print("-" * 80)
+    #             subprocess.run(["truffle", "migrate"], cwd=lab_path, check=True)
+    #             print("-" * 80)
+    #         except subprocess.CalledProcessError as e:
+    #             print(f"Error running truffle commands: {e}")
+    #             return False
+    #         except FileNotFoundError:
+    #             print("Truffle not found. Please install truffle first.")
+    #             return False
 
-        # Run the specific Python file
-        py_file = lab_path / f"{lab_number}.py"
-        if py_file.exists():
-            print(f"Running lab {lab_number}...")
-            print("-" * 80)
-            try:
-                result = subprocess.run([sys.executable, f"{lab_number}.py"], 
-                                      cwd=lab_path, 
-                                      check=False)
-                return result.returncode == 0
-            except Exception as e:
-                print(f"Error running lab {lab_number}: {e}")
-                return False
-        else:
-            print(f"Lab {lab_number}.py not found in lab24_27 directory")
-            return False
+    #     # Run the specific Python file
+    #     py_file = lab_path / f"{lab_number}.py"
+    #     if py_file.exists():
+    #         print(f"Running lab {lab_number}...")
+    #         print("-" * 80)
+    #         try:
+    #             result = subprocess.run([sys.executable, f"{lab_number}.py"], 
+    #                                   cwd=lab_path, 
+    #                                   check=False)
+    #             return result.returncode == 0
+    #         except Exception as e:
+    #             print(f"Error running lab {lab_number}: {e}")
+    #             return False
+    #     else:
+    #         print(f"Lab {lab_number}.py not found in lab24_27 directory")
+    #         return False
 
-    def run_lab28(self):
-        self.print_subsection("RUNNING LAB28")
-        lab_path = self.current_dir / "lab28"
+    # def run_lab28(self):
+    #     self.print_subsection("RUNNING LAB28")
+    #     lab_path = self.current_dir / "lab28"
         
-        if not lab_path.exists():
-            print("lab28 directory not found")
-            return False
+    #     if not lab_path.exists():
+    #         print("lab28 directory not found")
+    #         return False
 
-        # Check if build/contracts folder exists, if not run truffle commands
-        contracts_path = lab_path / "build" / "contracts"
-        if not contracts_path.exists():
-            print("Compiling and migrating contracts...")
-            print("-" * 80)
+    #     # Check if build/contracts folder exists, if not run truffle commands
+    #     contracts_path = lab_path / "build" / "contracts"
+    #     if not contracts_path.exists():
+    #         print("Compiling and migrating contracts...")
+    #         print("-" * 80)
             
-            try:
-                subprocess.run(["truffle", "compile"], cwd=lab_path, check=True)
-                print("-" * 80)
-                subprocess.run(["truffle", "migrate"], cwd=lab_path, check=True)
-                print("-" * 80)
-            except subprocess.CalledProcessError as e:
-                print(f"Error running truffle commands: {e}")
-                return False
-            except FileNotFoundError:
-                print("Truffle not found. Please install truffle first.")
-                return False
+    #         try:
+    #             subprocess.run(["truffle", "compile"], cwd=lab_path, check=True)
+    #             print("-" * 80)
+    #             subprocess.run(["truffle", "migrate"], cwd=lab_path, check=True)
+    #             print("-" * 80)
+    #         except subprocess.CalledProcessError as e:
+    #             print(f"Error running truffle commands: {e}")
+    #             return False
+    #         except FileNotFoundError:
+    #             print("Truffle not found. Please install truffle first.")
+    #             return False
 
-        # Run the Flask app and wait for it
-        print("Starting lab28 Flask app...")
-        print("-" * 80)
-        print("Flask app is running. Press Ctrl+C to stop and return to menu.")
-        print("=" * 60)
+    #     # Run the Flask app and wait for it
+    #     print("Starting lab28 Flask app...")
+    #     print("-" * 80)
+    #     print("Flask app is running. Press Ctrl+C to stop and return to menu.")
+    #     print("=" * 60)
         
-        try:
-            # Run the Flask app in foreground (wait for it)
-            result = subprocess.run([sys.executable, "app.py"], 
-                                  cwd=lab_path, 
-                                  check=False)
-            return result.returncode == 0
-        except KeyboardInterrupt:
-            print("\nFlask app stopped by user")
-            return True
-        except Exception as e:
-            print(f"Error running lab28: {e}")
-            return False
+    #     try:
+    #         # Run the Flask app in foreground (wait for it)
+    #         result = subprocess.run([sys.executable, "app.py"], 
+    #                               cwd=lab_path, 
+    #                               check=False)
+    #         return result.returncode == 0
+    #     except KeyboardInterrupt:
+    #         print("\nFlask app stopped by user")
+    #         return True
+    #     except Exception as e:
+    #         print(f"Error running lab28: {e}")
+    #         return False
 
     def stop_labs(self):
         self.print_subsection("STOPPING ALL LAB PROCESSES")
@@ -293,17 +284,17 @@ class BlockchainLabsRunner:
                 # Check if it's a Python file
                 if Path(f"{choice}.py").exists():
                     self.run_python_lab(choice)
-                elif choice.isdigit() and 24 <= int(choice) <= 27:
-                    # Check if it's lab24_27 (labs 24-27)
-                    self.run_lab24_27(choice)
-                elif choice == "28":
-                    # Run lab28 with Truffle setup
-                    self.run_lab28()
+                # elif choice.isdigit() and 24 <= int(choice) <= 27:
+                #     # Check if it's lab24_27 (labs 24-27)
+                #     self.run_lab24_27(choice)
+                # elif choice == "28":
+                #     # Run lab28 with Truffle setup
+                #     self.run_lab28()
                 elif Path(f"lab{choice}").exists():
                     # Check if it's a lab directory (but not lab28, which needs special handling)
-                    if choice == "28":
-                        self.run_lab28()
-                    else:
+                    # if choice == "28":
+                    #     self.run_lab28()
+                    # else:
                         self.run_lab_directory(f"lab{choice}")
                 else:
                     self.print_subsection("ERROR")
